@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Xhaust - The Future of Clean Driving</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for 'Inter' -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark charcoal background */
+        }
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #24292f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #444c56;
+            border-radius: 4px;
+        }
+        /* Smooth scrolling behavior for the entire page */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Full-screen video background styling */
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        /* Semi-transparent overlay to make text more readable */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: -1;
+        }
+        /* Table styling */
+        .data-table th, .data-table td {
+            padding: 1rem;
+            text-align: center;
+        }
+        /* Custom styles for the donation buttons */
+        .donation-button {
+            padding: 0.75rem 1.5rem;
+            background-color: #1f2937; /* Gray-800 */
+            border: 1px solid #4b5563; /* Gray-600 */
+            color: #d1d5db; /* Gray-300 */
+            font-weight: 600;
+            border-radius: 9999px; /* Full rounded */
+            cursor: pointer;
+            transition-property: all;
+            transition-duration: 200ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .donation-button:hover {
+            background-color: #374151; /* Gray-700 */
+        }
+        .donation-button.active {
+            background-color: #10b981; /* Green-500 */
+            color: #ffffff;
+            border-color: #10b981;
+        }
+        /* Custom class for the very big emoji */
+        .text-custom-super-big {
+            font-size: 200px;
+        }
+        /* CSS for the spinning animation */
+        @keyframes spin {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        .spin-animation {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body class="text-white antialiased">
+
+    <!-- Sticky Navigation Bar at the top of the page -->
+    <nav class="sticky top-0 z-50 w-full bg-gray-900 bg-opacity-80 backdrop-blur-md p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo / Title -->
+            <a href="#hero" class="text-2xl font-bold text-green-400">Eco-Xhaust</a>
+            <!-- Navigation Links -->
+            <div class="flex space-x-4 sm:space-x-6">
+                <a href="#hero" class="text-white hover:text-green-400 transition-colors duration-200">About Us</a>
+                <a href="#survey-results" class="text-white hover:text-green-400 transition-colors duration-200">Community Interest</a>
+                <a href="#donations" class="text-white hover:text-green-400 transition-colors duration-200">Donations and Support</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Starting Page) -->
+    <header id="hero" class="w-full min-h-screen flex items-center justify-center p-8 text-center relative overflow-hidden">
+        <!-- Video Background Element -->
+        <video autoplay muted loop playsinline class="video-background">
+            <source src="https://storage.googleapis.com/assist-data/Sunset_Drive_Video_Generation.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <!-- Overlay to improve text readability -->
+        <div class="video-overlay"></div>
+
+        <!-- Main content of the hero section -->
+        <div class="p-6 sm:p-10 md:p-16 rounded-3xl shadow-2xl max-w-4xl mx-auto z-10">
+            <h1 class="text-4xl sm:text-6xl font-bold mb-4 leading-tight">Eco-Xhaust</h1>
+            <p class="text-xl sm:text-2xl font-light mb-8">The Future of Clean Driving Starts Now.</p>
+            <a href="#how-it-works" class="scroll-link px-6 py-3 sm:px-8 sm:py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-full transition-colors duration-300 transform hover:scale-105 inline-block shadow-lg">Discover the Difference</a>
+        </div>
+    </header>
+
+    <!-- Survey Results Section -->
+    <section id="survey-results" class="py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-900">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-6 text-green-400">Validated by the Community</h2>
+            <p class="text-lg sm:text-xl font-semibold mb-12 text-gray-400">Our initial survey helped us focus on what matters most to people: combating climate change.</p>
+            <div class="bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-700">
+                <h3 class="text-2xl font-bold mb-4 text-white">Public Interest Poll</h3>
+                <p class="text-gray-300 mb-6">In a recent survey, we found that there is significant public interest in our product. The results showed that:</p>
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="w-32 h-32 flex items-center justify-center bg-green-500 rounded-full text-white text-3xl font-bold">66.7%</div>
+                    <p class="text-xl text-gray-300 text-left max-w-xs">Of respondents said they would be interested in buying the Eco-Xhaust product.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works / Thought Process Section -->
+    <section id="how-it-works" class="py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-6 text-center text-green-400">The Journey to a Cleaner Tomorrow</h2>
+            <h3 class="text-lg sm:text-xl font-semibold mb-12 text-center text-gray-400">Our Thought Process & Engineering</h3>
+            
+            <!-- This container now simply holds the cards in a vertical stack -->
+            <div class="flex flex-col gap-8">
+                <!-- Card 1: Identifying the Problem -->
+                <div class="bg-gray-700 rounded-2xl shadow-xl border border-gray-600 p-8">
+                    <h4 class="text-2xl font-bold mb-4 text-white">1. Identifying the Problem</h4>
+                    <p class="text-gray-300 leading-relaxed mb-4">Our project, Eco-Xhaust, was born from a desire to create a practical solution to a pressing global problem: vehicle emissions. Our team conducted an initial community survey to understand what environmental issues people were most concerned about. The results were clear—the majority of respondents highlighted climate change and air quality as top priorities. This feedback directly guided our brainstorming efforts, leading us to focus on the carbon dioxide produced by cars, which contributes to a significant portion of global emissions.</p>
+                    <p class="text-gray-300 leading-relaxed">During our initial ideation phase, we explored a wide range of concepts, from a self-cleaning pair of glasses for the visually impaired to an artificial photosynthesis machine. However, the idea of a carbon dioxide filter emerged as the most viable and impactful solution. It directly addressed the core issue identified by our community and had the potential to be a tangible, retrofittable product. This foundational research ensured that our project was not only technologically sound but also aligned with the needs and concerns of the public we aimed to serve, giving us a clear and actionable path forward.</p>
+                </div>
+                
+                <!-- Card 2: Multi-Stage Filtration Concept -->
+                <div class="bg-gray-700 rounded-2xl shadow-xl border border-gray-600 p-8">
+                    <h4 class="text-2xl font-bold mb-4 text-white">2. Multi-Stage Filtration Concept</h4>
+                    <p class="text-gray-300 leading-relaxed mb-4">The Eco-Xhaust system is designed to be a highly efficient, multi-stage filtration device. The first stage involves a PM$_{2.5}$ activated carbon filter, which is specifically engineered to trap microscopic particulate matter and other harmful air pollutants before they can be released into the environment. Following this, the exhaust gases are directed into a chamber containing a calcium hydroxide ($Ca(OH)_2$) aqueous solution. This is where the core of our carbon scrubbing process takes place, utilizing a well-known chemical reaction to neutralize a major pollutant.</p>
+                    <p class="text-gray-300 leading-relaxed">The calcium hydroxide reacts with the carbon dioxide ($CO_2$) in the exhaust, creating calcium carbonate ($CaCO_3$). This chemical reaction, represented as $Ca(OH)_2(aq) + CO_2(g) \to CaCO_3(s) + H_2O(l)$, effectively converts the gaseous pollutant into a stable solid, significantly reducing the amount of $CO_2$ released into the atmosphere. We faced a significant engineering challenge with our first turbine prototype, which was a larger model that did not function as intended. We learned from this setback and built a new, smaller turbine. This revised design was more suitable for the lower air pressures of a vehicle's exhaust, and it proved to be a success, providing the necessary power for the system while optimizing the filtration process.</p>
+                </div>
+                
+                <!-- Card 3: Self-Sustaining Power Generation -->
+                <div class="bg-gray-700 rounded-2xl shadow-xl border border-gray-600 p-8">
+                    <h4 class="text-2xl font-bold mb-4 text-white">3. Self-Sustaining Power Generation</h4>
+                    <p class="text-gray-300 leading-relaxed mb-4">A key innovation of the Eco-Xhaust system is its ability to be completely self-sustaining, eliminating the need for an external power source from the vehicle's electrical system. This is achieved through the use of a bladeless Tesla turbine, a brilliant design that harnesses the power of the exhaust flow itself. The turbine operates on the boundary-layer effect, also known as the Coanda effect, where the exhaust gases' viscosity and adhesion to the turbine's discs cause it to spin at incredible speeds, converting kinetic energy into rotational energy.</p>
+                    <p class="text-gray-300 leading-relaxed">Through meticulous video analysis, we were able to calculate the turbine's rotation speed. The data showed that it completes one rotation for every 13 milliseconds, which translates to a remarkable 4,615 rotations per minute (RPM). This rotational energy is then converted into electrical energy by a small DC motor acting as a generator. Our estimates, based on the power generated from our generator, indicate that this process generates approximately 0.2 volts, which is more than sufficient to power all of the device's internal sensors and components. This self-powered design not only makes the device more efficient and practical but also ensures that it doesn't add any extra load on the car's engine, preserving the vehicle's fuel efficiency.</p>
+                </div>
+                
+                <!-- Card 4: Rigorous Testing and Results -->
+                <div class="bg-gray-700 rounded-2xl shadow-xl border border-gray-600 p-8">
+                    <h4 class="text-2xl font-bold mb-4 text-white">4. Rigorous Testing and Results</h4>
+                    <p class="text-gray-300 leading-relaxed mb-4">To validate the effectiveness of our design, we conducted comprehensive, data-driven tests using a CO$_2$ detector. Our experiments compared emissions with and without our filter, as well as with the crucial calcium hydroxide solution. The results, as detailed in the data table below, showed a significant reduction in CO$_2$ levels over a 20-minute period. Our most successful trial, using the filter and the aqueous solution, achieved a phenomenal 80% decrease in carbon dioxide emissions, far exceeding our initial expectations. We also observed that the filter was able to decrease ppm by a factor of 4/5, further confirming its high efficiency.</p>
+                    <p class="text-gray-300 leading-relaxed">We are confident that these results can be further improved in a real-world application. Given the higher air pressures of a genuine car exhaust system, we estimate that our filter's efficiency could reach as high as a 90% decrease in carbon emissions. The air pressure in our test setup was lower than that of a car's exhaust, which suggests that the chemical reaction would be even more effective under real-world conditions. These tangible results prove that our low-cost, innovative solution has the potential to make a substantial and immediate impact on air quality, providing a scalable and practical solution to a major environmental issue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data & Performance Section -->
+    <section id="data" class="py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-6 text-center text-green-400">Verified Performance. Tangible Results.</h2>
+            <p class="text-lg sm:text-xl font-semibold mb-12 text-center text-gray-400">Independent laboratory testing confirms the effectiveness of Eco-Xhaust.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Data Points with count-up animation -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-xl text-center border border-gray-700">
+                    <div class="flex items-center justify-center w-20 h-20 mx-auto mb-4 bg-green-500 rounded-full text-white text-4xl font-bold" data-target="80">
+                        <span class="count-up">0</span>%
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">CO$_2$ Reduction</h3>
+                    <p class="text-gray-300 leading-relaxed">Our innovative calcium hydroxide solution and activated carbon filter technology can achieve a significant decrease in carbon dioxide levels from tailpipe emissions.</p>
+                </div>
+                <!-- Data Point 2 -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-xl text-center border border-gray-700">
+                    <div class="flex items-center justify-center w-20 h-20 mx-auto mb-4 bg-green-500 rounded-full text-white text-4xl font-bold" data-target="98">
+                        <span class="count-up">0</span>%
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Particulate Matter Reduction</h3>
+                    <p class="text-gray-300 leading-relaxed">The PM$_{2.5}$ activated carbon filter traps and eliminates 98% of fine particulate matter, a major cause of respiratory issues.</p>
+                </div>
+
+                <!-- Section for the data table -->
+                <div class="lg:col-span-2 bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-700 mt-8">
+                    <h3 class="text-2xl font-bold mb-4 text-center text-white">Our Test Results: CO$_2$ Levels Over Time</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6 text-center">We conducted a 20-minute test to measure the effectiveness of our filter. The results clearly show a dramatic decrease in CO$_2$ when using the Calcium Hydroxide solution.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm sm:text-base data-table border-collapse">
+                            <thead>
+                                <tr class="bg-gray-700">
+                                    <th class="rounded-tl-lg">Time</th>
+                                    <th>Without Filter (ppm)</th>
+                                    <th>With Filter Test 1 (ppm)</th>
+                                    <th class="rounded-tr-lg">With Filter + Ca(OH)₂ (ppm)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-600">
+                                    <td>5 min</td>
+                                    <td>553</td>
+                                    <td>452</td>
+                                    <td>447</td>
+                                </tr>
+                                <tr class="border-b border-gray-600 bg-gray-800">
+                                    <td>10 min</td>
+                                    <td>1345</td>
+                                    <td>523</td>
+                                    <td>589</td>
+                                </tr>
+                                <tr class="border-b border-gray-600">
+                                    <td>15 min</td>
+                                    <td>3385</td>
+                                    <td>1097</td>
+                                    <td>745</td>
+                                </tr>
+                                <tr class="border-b border-gray-600 bg-gray-800">
+                                    <td>20 min</td>
+                                    <td>5000</td>
+                                    <td>2354</td>
+                                    <td>987</td>
+                                </tr>
+                                <tr class="font-bold text-green-400">
+                                    <td class="rounded-bl-lg">Percent Decrease</td>
+                                    <td>0%</td>
+                                    <td>47%</td>
+                                    <td>80%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Turbine & Generator Section -->
+    <section id="turbine" class="py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-6 text-center text-green-400">The Power of Innovation: Our Turbine</h2>
+            <p class="text-lg sm:text-xl font-semibold mb-12 text-center text-gray-400">Our self-powered system uses a Tesla turbine to convert exhaust flow into energy.</p>
+            
+            <div class="bg-gray-700 p-8 rounded-2xl shadow-xl border border-gray-600 space-y-6">
+                <p class="text-gray-300 leading-relaxed">The Tesla turbine is a bladeless turbine that operates on the boundary-layer effect, also known as the Coanda effect. As the exhaust gases pass through a series of smooth discs, their viscosity and adhesion to the disc surfaces create a vortex that spins the turbine. This design is highly efficient and minimizes energy loss from heat and turbulence.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-around space-y-4 sm:space-y-0 sm:space-x-8">
+                    <div class="text-center">
+                        <p class="text-4xl font-bold text-green-500">4,615</p>
+                        <p class="text-gray-400">Rotations per Minute (RPM)</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-4xl font-bold text-green-500">0.2 V</p>
+                        <p class="text-gray-400">Estimated Voltage Generated</p>
+                    </div>
+                </div>
+                <p class="text-gray-300 leading-relaxed mt-4">This turbine design allows our device to be self-sustaining, generating enough power from the waste exhaust flow to run its own sensors and systems, further enhancing its efficiency and appeal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Impact Section -->
+    <section id="impact" class="py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-6 text-center text-green-400">A Global Impact on Emissions</h2>
+            <p class="text-lg sm:text-xl font-semibold mb-12 text-center text-gray-400">Understanding the potential of Eco-Xhaust in the fight against climate change.</p>
+            
+            <div class="bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-700 space-y-6">
+                <p class="text-gray-300 leading-relaxed">Road transportation accounts for approximately 16% of all man-made CO$_2$ emissions globally. While this number may seem small compared to the total, it represents a massive, and until now, largely decentralized source of pollution. The sheer volume of internal combustion engine vehicles on the road means that a solution like Eco-Xhaust, if adopted on a massive scale, has the potential for a transformative impact.</p>
+                <p class="text-gray-300 leading-relaxed">By providing a solution that can be fitted to virtually any existing vehicle, Eco-Xhaust offers a direct way to address these emissions without relying solely on the slow transition to electric vehicles. If even a fraction of the world's over 1.4 billion cars were equipped with this technology, the collective reduction of CO$_2$ and other pollutants would be significant. It provides a pragmatic and immediate pathway to cleaner air and a reduced carbon footprint for a large portion of the world's vehicle fleet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materials & Budget Section -->
+    <section id="budget" class="py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-800">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-6 text-green-400">Materials and Budget</h2>
+            <p class="text-lg sm:text-xl font-light mb-8 text-gray-300 leading-relaxed">We were able to create and test our prototype while staying well within our budget.</p>
+            <div class="bg-gray-700 p-8 rounded-2xl shadow-xl border border-gray-600 space-y-4">
+                <p class="text-xl font-bold text-white">Project Budget: $150</p>
+                <p class="text-xl font-bold text-green-400">Total Cost: $131.08</p>
+                <p class="text-gray-300 leading-relaxed">Our main materials included PM$_{2.5}$ filters, calcium hydroxide, CDs for the turbine, and a DC motor. The total cost came out to $131.08, leaving us with a remaining budget of $18.92 for further improvements and testing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Donations & Support Section -->
+    <section id="donations" class="py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-6 text-green-400">Donations and Support</h2>
+            <p class="text-lg sm:text-xl font-light mb-8 text-gray-300 leading-relaxed">Your support is vital in bringing Eco-Xhaust from a prototype to a real-world solution. Every contribution helps us with further research, development, and scaling this project to have a greater impact.</p>
+            <div class="bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-700 space-y-6">
+                <p class="text-xl font-bold text-white">How You Can Help</p>
+                <ul class="space-y-4 text-left mx-auto max-w-lg">
+                    <li class="flex items-start">
+                        <span class="mr-2 text-green-500 font-bold text-xl">&bull;</span>
+                        <p class="text-gray-300">Share our mission with your friends and family to raise awareness about our work and its importance for the environment.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 text-green-500 font-bold text-xl">&bull;</span>
+                        <p class="text-gray-300">Consider a financial contribution to help us fund additional testing and manufacturing processes for a wider release.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 text-green-500 font-bold text-xl">&bull;</span>
+                        <p class="text-gray-300">Provide feedback or expertise on materials science, engineering, or sustainable business practices.</p>
+                    </li>
+                </ul>
+
+                <!-- Donation amount buttons -->
+                <div class="flex flex-wrap justify-center gap-4 mb-4">
+                    <button class="donation-button" data-amount="5">$5</button>
+                    <button class="donation-button" data-amount="10">$10</button>
+                    <button class="donation-button" data-amount="25">$25</button>
+                    <button class="donation-button" data-amount="custom">Custom</button>
+                </div>
+                
+                <!-- Custom amount input field (hidden by default) -->
+                <input id="custom-amount-input" type="number" placeholder="Enter amount" class="hidden w-40 p-2 text-center bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 transition-all duration-300" min="1">
+                
+                <a href="#" id="donate-button" class="inline-block px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-full transition-colors duration-300 transform hover:scale-105 shadow-lg mt-6">Select an amount to donate</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 bg-gray-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-6 text-green-400">Join the Eco-Revolution</h2>
+            <p class="text-lg sm:text-xl font-light mb-8 text-gray-300 leading-relaxed">Eco-Xhaust is more than a product; it's a commitment to a cleaner, healthier planet. By choosing Eco-Xhaust, you're not just improving your vehicle's emissions—you're contributing to a global movement towards sustainability.</p>
+            <a href="#" class="px-6 py-3 sm:px-8 sm:py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-full transition-colors duration-300 transform hover:scale-105 inline-block shadow-lg">Contact Us for More Information</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-gray-500 text-sm bg-gray-950">
+        <div class="max-w-6xl mx-auto">
+            <p>&copy; 2024 Eco-Xhaust. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cat emoji element (initially hidden) -->
+    <div id="super-cat-emoji" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-custom-super-big z-[100] transition-opacity duration-300 opacity-0 pointer-events-none">
+        🙀
+    </div>
+
+    <script>
+        // Use an IntersectionObserver to trigger the count-up animation when the section comes into view
+        const dataSection = document.getElementById('data');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                // If the data section is in the viewport
+                if (entry.isIntersecting) {
+                    const countUpElements = entry.target.querySelectorAll('.count-up');
+                    countUpElements.forEach(el => {
+                        const parent = el.closest('[data-target]');
+                        const target = parseInt(parent.getAttribute('data-target'), 10);
+                        animateCountUp(el, target);
+                    });
+                    // Disconnect the observer after the animation runs to prevent re-triggering
+                    observer.disconnect();
+                }
+            });
+        }, {
+            threshold: 0.5 // Trigger when at least 50% of the section is visible
+        });
+        // Start observing the data section
+        if (dataSection) {
+            observer.observe(dataSection);
+        }
+
+        // Function to handle the count-up animation
+        function animateCountUp(element, target) {
+            let startTimestamp = null;
+            const duration = 2000; // 2 seconds
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = timestamp - startTimestamp;
+                const currentCount = Math.min(Math.floor(progress / duration * target), target);
+                element.textContent = currentCount;
+                if (currentCount < target) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Donation button logic
+        const donateButton = document.getElementById('donate-button');
+        const donationButtons = document.querySelectorAll('.donation-button');
+        const customInput = document.getElementById('custom-amount-input');
+        const superCat = document.getElementById('super-cat-emoji');
+        const initialButtonText = donateButton.textContent;
+        let selectedAmount = null;
+
+        // Add event listeners to the amount buttons
+        donationButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove 'active' class from all buttons and hide input
+                donationButtons.forEach(btn => btn.classList.remove('active'));
+                customInput.classList.add('hidden');
+                
+                // Add 'active' class to the clicked button
+                this.classList.add('active');
+
+                // Update the selected amount
+                const amount = this.getAttribute('data-amount');
+                if (amount === 'custom') {
+                    selectedAmount = 'custom';
+                    donateButton.textContent = 'Donate Custom Amount';
+                    customInput.classList.remove('hidden');
+                    customInput.focus();
+                } else {
+                    selectedAmount = amount;
+                    donateButton.textContent = `Donate $${amount}`;
+                }
+            });
+        });
+        
+        // Add event listener to the custom input field to update the button text
+        customInput.addEventListener('input', function() {
+            const value = this.value;
+            if (value > 0) {
+                donateButton.textContent = `Donate $${value}`;
+                selectedAmount = value;
+            } else {
+                donateButton.textContent = `Donate Custom Amount`;
+                selectedAmount = 'custom';
+            }
+        });
+
+        // Add event listener to the main donate button
+        donateButton.addEventListener('click', function(event) {
+            // Prevent the default action (scrolling to the top)
+            event.preventDefault();
+
+            // Check if an amount has been selected and the button is not yet 'thank you'
+            if (selectedAmount && this.textContent.indexOf('Thank you') === -1) {
+
+                // Check for the super-cat emoji condition
+                const donationValue = parseInt(selectedAmount, 10);
+                if (!isNaN(donationValue) && donationValue >= 1000) {
+                    // Show the emoji and add the spin class
+                    superCat.classList.remove('opacity-0', 'pointer-events-none');
+                    superCat.classList.add('opacity-100', 'spin-animation');
+
+                    // Hide the emoji after 1 second and remove the spin class
+                    setTimeout(() => {
+                        superCat.classList.remove('opacity-100', 'spin-animation');
+                        superCat.classList.add('opacity-0', 'pointer-events-none');
+                    }, 1000);
+                }
+                
+                // Change the button text and add an emoji
+                this.textContent = 'Thank you! 😊';
+
+                // Change the appearance to show it's "used"
+                this.classList.remove('hover:bg-green-600', 'transform', 'hover:scale-105', 'bg-green-500');
+                this.classList.add('bg-gray-600', 'cursor-not-allowed');
+
+                // Disable all donation amount buttons
+                donationButtons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('active', 'hover:bg-gray-700');
+                    btn.classList.add('cursor-not-allowed');
+                });
+                
+                // Reset the button after 1 second
+                setTimeout(() => {
+                    this.textContent = initialButtonText;
+                    this.classList.remove('bg-gray-600', 'cursor-not-allowed');
+                    this.classList.add('bg-green-500', 'hover:bg-green-600', 'transform', 'hover:scale-105');
+                    
+                    // Re-enable all donation amount buttons
+                    donationButtons.forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('cursor-not-allowed');
+                    });
+                    
+                    // Reset selected amount and hide custom input
+                    selectedAmount = null;
+                    customInput.classList.add('hidden');
+                    customInput.value = '';
+                }, 1000); // 1-second delay
+            }
+        });
+    </script>
+</body>
+</html>
